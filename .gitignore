@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+# Run outputs are local. The dated reference runs under results/<date>/ are
+# committed on purpose: they are what reproduce-tables reads.
+results/run-*.json
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+build/

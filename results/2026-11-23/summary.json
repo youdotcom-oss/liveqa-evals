@@ -1,0 +1,898 @@
+{
+  "claude-opus-5-5|no_search|deep": {
+    "model": "claude-opus-5-5",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 1.96,
+      "r2": 7.84,
+      "r3": 9.8
+    },
+    "mean_pct": 6.53,
+    "standard_error_pct": 2.36,
+    "not_attempted_per_round": {
+      "r1": 18,
+      "r2": 16,
+      "r3": 18
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 1.96,
+        "r2": 7.84,
+        "r3": 9.8
+      },
+      "mean_pct": 6.54,
+      "standard_error_pct": 2.36
+    }
+  },
+  "claude-opus-5-5|no_search|standard": {
+    "model": "claude-opus-5-5",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 6.87,
+      "r2": 3.05,
+      "r3": 3.82
+    },
+    "mean_pct": 4.58,
+    "standard_error_pct": 1.17,
+    "not_attempted_per_round": {
+      "r1": 27,
+      "r2": 24,
+      "r3": 29
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 6.87,
+        "r2": 3.05,
+        "r3": 3.82
+      },
+      "mean_pct": 4.58,
+      "standard_error_pct": 1.17
+    }
+  },
+  "claude-opus-5-5|search|deep": {
+    "model": "claude-opus-5-5",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 98.04,
+      "r2": 98.04,
+      "r3": 96.08
+    },
+    "mean_pct": 97.39,
+    "standard_error_pct": 0.65,
+    "not_attempted_per_round": {
+      "r1": 1,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 98.04,
+        "r2": 98.04,
+        "r3": 96.08
+      },
+      "mean_pct": 97.39,
+      "standard_error_pct": 0.65
+    }
+  },
+  "claude-opus-5-5|search|standard": {
+    "model": "claude-opus-5-5",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 98.47,
+      "r2": 97.71,
+      "r3": 98.47
+    },
+    "mean_pct": 98.22,
+    "standard_error_pct": 0.25,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 98.47,
+        "r2": 97.71,
+        "r3": 98.47
+      },
+      "mean_pct": 98.22,
+      "standard_error_pct": 0.25
+    }
+  },
+  "deepseek-v4-1-flash-1017|no_search|deep": {
+    "model": "deepseek-v4-1-flash-1017",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 7.84,
+      "r2": 7.84,
+      "r3": 9.8
+    },
+    "mean_pct": 8.49,
+    "standard_error_pct": 0.65,
+    "not_attempted_per_round": {
+      "r1": 1,
+      "r2": 0,
+      "r3": 3
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 7.84,
+        "r2": 7.84,
+        "r3": 9.8
+      },
+      "mean_pct": 8.5,
+      "standard_error_pct": 0.65
+    }
+  },
+  "deepseek-v4-1-flash-1017|no_search|standard": {
+    "model": "deepseek-v4-1-flash-1017",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 6.87,
+      "r2": 7.63,
+      "r3": 6.11
+    },
+    "mean_pct": 6.87,
+    "standard_error_pct": 0.44,
+    "not_attempted_per_round": {
+      "r1": 3,
+      "r2": 1,
+      "r3": 3
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 6.87,
+        "r2": 7.63,
+        "r3": 6.11
+      },
+      "mean_pct": 6.87,
+      "standard_error_pct": 0.44
+    }
+  },
+  "deepseek-v4-1-flash-1017|search|deep": {
+    "model": "deepseek-v4-1-flash-1017",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 96.08,
+      "r2": 94.12,
+      "r3": 96.08
+    },
+    "mean_pct": 95.43,
+    "standard_error_pct": 0.65,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 96.08,
+        "r2": 94.12,
+        "r3": 96.08
+      },
+      "mean_pct": 95.42,
+      "standard_error_pct": 0.65
+    }
+  },
+  "deepseek-v4-1-flash-1017|search|standard": {
+    "model": "deepseek-v4-1-flash-1017",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 97.71,
+      "r2": 98.47,
+      "r3": 97.71
+    },
+    "mean_pct": 97.96,
+    "standard_error_pct": 0.25,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 97.71,
+        "r2": 98.47,
+        "r3": 97.71
+      },
+      "mean_pct": 97.96,
+      "standard_error_pct": 0.25
+    }
+  },
+  "gemini-4-argon|no_search|deep": {
+    "model": "gemini-4-argon",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 21.57,
+      "r2": 13.73,
+      "r3": 9.8
+    },
+    "mean_pct": 15.03,
+    "standard_error_pct": 3.46,
+    "not_attempted_per_round": {
+      "r1": 7,
+      "r2": 6,
+      "r3": 8
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 21.57,
+        "r2": 13.73,
+        "r3": 9.8
+      },
+      "mean_pct": 15.03,
+      "standard_error_pct": 3.46
+    }
+  },
+  "gemini-4-argon|no_search|standard": {
+    "model": "gemini-4-argon",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 10.69,
+      "r2": 10.69,
+      "r3": 12.98
+    },
+    "mean_pct": 11.45,
+    "standard_error_pct": 0.76,
+    "not_attempted_per_round": {
+      "r1": 17,
+      "r2": 18,
+      "r3": 19
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 10.69,
+        "r2": 10.69,
+        "r3": 12.98
+      },
+      "mean_pct": 11.45,
+      "standard_error_pct": 0.76
+    }
+  },
+  "gemini-4-argon|search|deep": {
+    "model": "gemini-4-argon",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 92.16,
+      "r2": 98.04,
+      "r3": 90.2
+    },
+    "mean_pct": 93.47,
+    "standard_error_pct": 2.36,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 92.16,
+        "r2": 98.04,
+        "r3": 90.2
+      },
+      "mean_pct": 93.46,
+      "standard_error_pct": 2.36
+    }
+  },
+  "gemini-4-argon|search|standard": {
+    "model": "gemini-4-argon",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 93.89,
+      "r2": 95.42,
+      "r3": 94.66
+    },
+    "mean_pct": 94.66,
+    "standard_error_pct": 0.44,
+    "not_attempted_per_round": {
+      "r1": 2,
+      "r2": 0,
+      "r3": 1
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 93.89,
+        "r2": 95.42,
+        "r3": 94.66
+      },
+      "mean_pct": 94.66,
+      "standard_error_pct": 0.44
+    }
+  },
+  "glm-5-3|no_search|deep": {
+    "model": "glm-5-3",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 9.8,
+      "r2": 1.96,
+      "r3": 0.0
+    },
+    "mean_pct": 3.92,
+    "standard_error_pct": 2.99,
+    "not_attempted_per_round": {
+      "r1": 23,
+      "r2": 22,
+      "r3": 22
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 9.8,
+        "r2": 1.96,
+        "r3": 0.0
+      },
+      "mean_pct": 3.92,
+      "standard_error_pct": 3.0
+    }
+  },
+  "glm-5-3|no_search|standard": {
+    "model": "glm-5-3",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 5.34,
+      "r2": 6.11,
+      "r3": 7.63
+    },
+    "mean_pct": 6.36,
+    "standard_error_pct": 0.67,
+    "not_attempted_per_round": {
+      "r1": 46,
+      "r2": 37,
+      "r3": 43
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 5.34,
+        "r2": 6.11,
+        "r3": 7.63
+      },
+      "mean_pct": 6.36,
+      "standard_error_pct": 0.67
+    }
+  },
+  "glm-5-3|search|deep": {
+    "model": "glm-5-3",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 98.04,
+      "r2": 94.12,
+      "r3": 98.04
+    },
+    "mean_pct": 96.73,
+    "standard_error_pct": 1.31,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 98.04,
+        "r2": 94.12,
+        "r3": 98.04
+      },
+      "mean_pct": 96.73,
+      "standard_error_pct": 1.31
+    }
+  },
+  "glm-5-3|search|standard": {
+    "model": "glm-5-3",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 97.71,
+      "r2": 97.71,
+      "r3": 96.95
+    },
+    "mean_pct": 97.46,
+    "standard_error_pct": 0.25,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 97.71,
+        "r2": 97.71,
+        "r3": 96.95
+      },
+      "mean_pct": 97.46,
+      "standard_error_pct": 0.25
+    }
+  },
+  "gpt-6-1-sol|no_search|deep": {
+    "model": "gpt-6-1-sol",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 9.8,
+      "r2": 13.73,
+      "r3": 5.88
+    },
+    "mean_pct": 9.8,
+    "standard_error_pct": 2.27,
+    "not_attempted_per_round": {
+      "r1": 8,
+      "r2": 4,
+      "r3": 9
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 9.8,
+        "r2": 13.73,
+        "r3": 5.88
+      },
+      "mean_pct": 9.8,
+      "standard_error_pct": 2.26
+    }
+  },
+  "gpt-6-1-sol|no_search|standard": {
+    "model": "gpt-6-1-sol",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 8.4,
+      "r2": 6.11,
+      "r3": 6.11
+    },
+    "mean_pct": 6.87,
+    "standard_error_pct": 0.76,
+    "not_attempted_per_round": {
+      "r1": 16,
+      "r2": 16,
+      "r3": 14
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 8.4,
+        "r2": 6.11,
+        "r3": 6.11
+      },
+      "mean_pct": 6.87,
+      "standard_error_pct": 0.76
+    }
+  },
+  "gpt-6-1-sol|search|deep": {
+    "model": "gpt-6-1-sol",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 94.12,
+      "r2": 94.12,
+      "r3": 94.12
+    },
+    "mean_pct": 94.12,
+    "standard_error_pct": 0.0,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 94.12,
+        "r2": 94.12,
+        "r3": 94.12
+      },
+      "mean_pct": 94.12,
+      "standard_error_pct": 0.0
+    }
+  },
+  "gpt-6-1-sol|search|standard": {
+    "model": "gpt-6-1-sol",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 94.66,
+      "r2": 93.89,
+      "r3": 94.66
+    },
+    "mean_pct": 94.4,
+    "standard_error_pct": 0.26,
+    "not_attempted_per_round": {
+      "r1": 1,
+      "r2": 1,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 94.66,
+        "r2": 93.89,
+        "r3": 94.66
+      },
+      "mean_pct": 94.4,
+      "standard_error_pct": 0.25
+    }
+  },
+  "gpt-6-astra|no_search|deep": {
+    "model": "gpt-6-astra",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 7.84,
+      "r2": 9.8,
+      "r3": 11.76
+    },
+    "mean_pct": 9.8,
+    "standard_error_pct": 1.13,
+    "not_attempted_per_round": {
+      "r1": 6,
+      "r2": 7,
+      "r3": 2
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 7.84,
+        "r2": 9.8,
+        "r3": 11.76
+      },
+      "mean_pct": 9.8,
+      "standard_error_pct": 1.13
+    }
+  },
+  "gpt-6-astra|no_search|standard": {
+    "model": "gpt-6-astra",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 4.58,
+      "r2": 7.63,
+      "r3": 4.58
+    },
+    "mean_pct": 5.6,
+    "standard_error_pct": 1.02,
+    "not_attempted_per_round": {
+      "r1": 19,
+      "r2": 12,
+      "r3": 17
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 4.58,
+        "r2": 7.63,
+        "r3": 4.58
+      },
+      "mean_pct": 5.6,
+      "standard_error_pct": 1.02
+    }
+  },
+  "gpt-6-astra|search|deep": {
+    "model": "gpt-6-astra",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 94.12,
+      "r2": 92.16,
+      "r3": 92.16
+    },
+    "mean_pct": 92.81,
+    "standard_error_pct": 0.65,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 94.12,
+        "r2": 92.16,
+        "r3": 92.16
+      },
+      "mean_pct": 92.81,
+      "standard_error_pct": 0.65
+    }
+  },
+  "gpt-6-astra|search|standard": {
+    "model": "gpt-6-astra",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 93.89,
+      "r2": 93.13,
+      "r3": 92.37
+    },
+    "mean_pct": 93.13,
+    "standard_error_pct": 0.44,
+    "not_attempted_per_round": {
+      "r1": 1,
+      "r2": 1,
+      "r3": 1
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 93.89,
+        "r2": 93.13,
+        "r3": 92.37
+      },
+      "mean_pct": 93.13,
+      "standard_error_pct": 0.44
+    }
+  },
+  "kimi-k3|no_search|deep": {
+    "model": "kimi-k3",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 1.96,
+      "r2": 5.88,
+      "r3": 7.84
+    },
+    "mean_pct": 5.23,
+    "standard_error_pct": 1.73,
+    "not_attempted_per_round": {
+      "r1": 19,
+      "r2": 16,
+      "r3": 20
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 1.96,
+        "r2": 5.88,
+        "r3": 7.84
+      },
+      "mean_pct": 5.23,
+      "standard_error_pct": 1.73
+    }
+  },
+  "kimi-k3|no_search|standard": {
+    "model": "kimi-k3",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 6.87,
+      "r2": 3.05,
+      "r3": 5.34
+    },
+    "mean_pct": 5.09,
+    "standard_error_pct": 1.11,
+    "not_attempted_per_round": {
+      "r1": 25,
+      "r2": 39,
+      "r3": 32
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 6.87,
+        "r2": 3.05,
+        "r3": 5.34
+      },
+      "mean_pct": 5.09,
+      "standard_error_pct": 1.11
+    }
+  },
+  "kimi-k3|search|deep": {
+    "model": "kimi-k3",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 94.12,
+      "r2": 86.27,
+      "r3": 86.27
+    },
+    "mean_pct": 88.89,
+    "standard_error_pct": 2.62,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 94.12,
+        "r2": 86.27,
+        "r3": 86.27
+      },
+      "mean_pct": 88.89,
+      "standard_error_pct": 2.61
+    }
+  },
+  "kimi-k3|search|standard": {
+    "model": "kimi-k3",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 96.18,
+      "r2": 96.18,
+      "r3": 96.18
+    },
+    "mean_pct": 96.18,
+    "standard_error_pct": 0.0,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 96.18,
+        "r2": 96.18,
+        "r3": 96.18
+      },
+      "mean_pct": 96.18,
+      "standard_error_pct": 0.0
+    }
+  },
+  "muse-spark-open|no_search|deep": {
+    "model": "muse-spark-open",
+    "arm": "no_search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 13.73,
+      "r2": 17.65,
+      "r3": 13.73
+    },
+    "mean_pct": 15.04,
+    "standard_error_pct": 1.31,
+    "not_attempted_per_round": {
+      "r1": 12,
+      "r2": 14,
+      "r3": 13
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 13.73,
+        "r2": 17.65,
+        "r3": 13.73
+      },
+      "mean_pct": 15.03,
+      "standard_error_pct": 1.31
+    }
+  },
+  "muse-spark-open|no_search|standard": {
+    "model": "muse-spark-open",
+    "arm": "no_search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 12.21,
+      "r2": 10.69,
+      "r3": 15.27
+    },
+    "mean_pct": 12.72,
+    "standard_error_pct": 1.35,
+    "not_attempted_per_round": {
+      "r1": 21,
+      "r2": 17,
+      "r3": 23
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 12.21,
+        "r2": 10.69,
+        "r3": 15.27
+      },
+      "mean_pct": 12.72,
+      "standard_error_pct": 1.35
+    }
+  },
+  "muse-spark-open|search|deep": {
+    "model": "muse-spark-open",
+    "arm": "search",
+    "lane": "deep",
+    "runs": 3,
+    "n_tasks_per_run": 51,
+    "per_round_pct": {
+      "r1": 98.04,
+      "r2": 98.04,
+      "r3": 96.08
+    },
+    "mean_pct": 97.39,
+    "standard_error_pct": 0.65,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 98.04,
+        "r2": 98.04,
+        "r3": 96.08
+      },
+      "mean_pct": 97.39,
+      "standard_error_pct": 0.65
+    }
+  },
+  "muse-spark-open|search|standard": {
+    "model": "muse-spark-open",
+    "arm": "search",
+    "lane": "standard",
+    "runs": 3,
+    "n_tasks_per_run": 131,
+    "per_round_pct": {
+      "r1": 100.0,
+      "r2": 98.47,
+      "r3": 98.47
+    },
+    "mean_pct": 98.98,
+    "standard_error_pct": 0.51,
+    "not_attempted_per_round": {
+      "r1": 0,
+      "r2": 0,
+      "r3": 0
+    },
+    "published": {
+      "per_round_pct": {
+        "r1": 100.0,
+        "r2": 98.47,
+        "r3": 98.47
+      },
+      "mean_pct": 98.98,
+      "standard_error_pct": 0.51
+    }
+  }
+}

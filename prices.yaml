@@ -1,0 +1,54 @@
+# Token rates in US dollars per million tokens, keyed by the `llm:` names in
+# config.yaml. A model with no entry reports a blank cost, never zero.
+#
+# `as_of` is recorded in every results file: a cost figure without the rate
+# table that produced it is not reproducible, and published rates move.
+#
+# Standard-tier list prices, grounded 2026-12-01:
+#   - Fireworks: https://fireworks.ai/pricing
+#   - Anthropic: https://www.anthropic.com/claude/opus
+#   - OpenAI:    https://openai.com (GPT-6.1 Sol announcement)
+#   - Gemini:    Google Gemini 4 Argon (Dec 1 standard tier)
+#
+# `input` and `output` are the uncached rates; `cached_input` is the cache-read
+# rate; `cache_write` is the cache-write rate where the provider bills one.
+# Fireworks and Gemini have no cache-write tier, so it is omitted for them.
+as_of: "2026-12-01"
+
+models:
+  claude-opus-5-5:
+    input: 4.00
+    cached_input: 0.20
+    cache_write: 5.00
+    output: 20.00
+  gpt-6-astra:
+    input: 10.00
+    cached_input: 1.00
+    cache_write: 12.50
+    output: 50.00
+  gpt-6-1-sol:
+    input: 2.00
+    cached_input: 0.10
+    cache_write: 2.50
+    output: 10.00
+  gemini-4-argon:
+    # Introductory pricing ended on 2026-12-01 and the standard rates doubled.
+    input: 4.00
+    cached_input: 0.20
+    output: 20.00
+  kimi-k3:
+    input: 3.00
+    cached_input: 0.30
+    output: 15.00
+  deepseek-v4-1-flash-1017:
+    input: 0.30
+    cached_input: 0.006
+    output: 1.20
+  glm-5-3:
+    input: 1.40
+    cached_input: 0.26
+    output: 4.40
+  muse-spark-open:
+    input: 1.25
+    cached_input: 0.15
+    output: 4.25

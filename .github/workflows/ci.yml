@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      # No credentials are configured for CI on purpose. The suite runs
+      # offline, so it can never spend money or depend on a provider being up.
+      - run: uv run pytest -q
+      # The published tables must keep following from the committed runs. This
+      # reads graded answers off disk, so it needs no keys either.
+      - run: uv run python scripts/reproduce_tables.py

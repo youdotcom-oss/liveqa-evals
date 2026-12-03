@@ -1,0 +1,149 @@
+paths:
+  prompts_dir: prompts
+  results_dir: results
+
+# Rates live in prices.yaml, pinned by an as_of date that is recorded in every
+# report. A model with no rate reports a blank cost - never zero.
+pricing_file: prices.yaml
+
+# Credentials. Bring your own; set them in .env (see .env.example).
+# Everything below references these by name.
+providers:
+  openai:    { api_key_env: OPENAI_API_KEY }
+  anthropic: { api_key_env: ANTHROPIC_API_KEY }
+  google:    { api_key_env: GOOGLE_GEMINI_API_KEY }
+  fireworks: { api_key_env: FIREWORKS_API_KEY }
+  you:       { api_key_env: YOU_API_KEY }
+
+# Every model the harness can call, in one place. `id` is a litellm identifier.
+# Adding a model is a block here plus a name in a suite - no code change.
+llm:
+  # Opus runs like the other reasoning models: effort at the ceiling, no token or
+  # timeout override. (Anthropic maps this to extended thinking.) The search loop
+  # also sends prompt-cache markers for Anthropic -- see ChatCompletionsClient.
+  claude-opus-5-5:
+    id: anthropic/claude-opus-5-5
+    provider: anthropic
+    reasoning_effort: max
+
+  gpt-6-astra: { id: gpt-6-astra, provider: openai, reasoning_effort: max }
+  gpt-6-1-sol: { id: gpt-6.1-sol, provider: openai, reasoning_effort: max }
+
+  gemini-4-argon:
+    id: gemini/gemini-4-argon
+    provider: google
+    # `high` is this provider's ceiling, not a preference: max is rejected.
+    reasoning_effort: high
+
+  kimi-k3:
+    id: fireworks_ai/accounts/fireworks/models/kimi-k3
+    provider: fireworks
+    reasoning_effort: max
+  deepseek-v4-1-flash-1017:
+    id: fireworks_ai/accounts/fireworks/models/deepseek-v4p1-flash-1017
+    provider: fireworks
+    reasoning_effort: max
+  glm-5-3:
+    id: fireworks_ai/accounts/fireworks/models/glm-5p3
+    provider: fireworks
+    reasoning_effort: max
+  muse-spark-open:
+    id: fireworks_ai/accounts/fireworks/models/muse-spark-open
+    provider: fireworks
+    reasoning_effort: xhigh
+
+  # Used as the grader below. It is an ordinary entry, so it can also be run as
+  # a subject if you want to benchmark it.
+  gpt-6-luna:
+    id: gpt-6-luna
+    provider: openai
+    reasoning_effort: none    # required - this model errors without it
+    max_tokens: 500
+
+# Named groups of subjects, so a suite run is explicit rather than "everything".
+# --model <name> runs any single entry from llm:.
+suites:
+  # The four open-weight models, served by Fireworks. A useful subset on its
+  # own: one key reaches all of them, and they are the quickest to run.
+  open-weight:
+    - kimi-k3
+    - deepseek-v4-1-flash-1017
+    - glm-5-3
+    - muse-spark-open
+
+  # Cheapest first, deliberately. A full pass over both lanes and both arms
+  # costs roughly $2 for the first model and $55 for the last, so a broken key,
+  # a bad config or a provider having a bad day shows up after the cheap models
+  # rather than after the expensive ones. Accuracy does not depend on order.
+  published:
+    - deepseek-v4-1-flash-1017
+    - gemini-4-argon
+    - muse-spark-open
+    - glm-5-3
+    - gpt-6-1-sol
+    - kimi-k3
+    - claude-opus-5-5
+    - gpt-6-astra
+
+# The judge. Pinned: changing this name shifts every score, so published numbers
+# are only comparable under the grader recorded here. The resolved model id is
+# written into every results file alongside the scores.
+grader:
+  model: gpt-6-luna           # -> llm.gpt-6-luna
+  prompt: liveqa_grader_v1    # prompts/liveqa_grader_v1.md
+  # Returns A / B / C -> correct / incorrect / not_attempted; unparseable -> C.
+  # not_attempted counts as a failure but is reported separately: a bare 0
+  # cannot distinguish a wrong answer from a declined one.
+
+# The single search tool, exposed to the model as `web_search`.
+search:
+  backend: you_highlights   # the only one built in; see CONTRIBUTING.md to add another
+  provider: you
+  base_url: https://ydc-index.io
+  endpoint: /v1/search
+  count: 10
+  timeout_s: 60
+  retry_on_status: [429]      # anything else raises immediately
+  max_retries: 4
+  backoff_cap_s: 30
+  # The published runs exposed the backend's own parameters (count, country,
+  # domain filters) to the model, not just `query`.
+  expose_search_params: true
+
+# The agent loop. These caps change both scores and cost.
+agent:
+  max_tool_iterations: 30     # the loop runs max+1 model calls; the last is
+                              # forced tool-free so the model can answer
+  max_search_queries: 30
+  model_call_timeout_s: 180   # llm entries may override
+  # A serverless endpoint can hang past the timeout, or 5xx, on one turn while
+  # an identical request moments later returns in seconds. Without this, each
+  # such moment becomes a wrong answer. Each retry pays the timeout again, so
+  # the ceiling is minutes of waiting, not a cheap loop.
+  model_call_max_retries: 2
+  force_first_search: false
+  context_reserve_tokens: 8192
+  prompts:
+    system_search: web_search_v1
+    system_no_search: no_search_v1
+    final_answer_nudge: final_answer_v1
+
+dataset:
+  lanes:
+    standard: { repo_id: youdotcom/liveqa-standard, config_prefix: liveqa-standard }
+    deep:     { repo_id: youdotcom/liveqa-deep,     config_prefix: liveqa-deep }
+  split: train
+  question_key: question
+  answer_key: answer
+  # Snapshots are Hugging Face *configs*, not git revisions:
+  # liveqa-standard-2026-11-23. `latest` picks the newest dated config.
+  snapshot: latest
+  min_rows: 30                # refuse to run on a thinner snapshot
+  token_env: HUGGINGFACE_TOKEN  # optional; both datasets are public
+
+run:
+  arms: [search, no_search]   # --arm runs just one
+  repeats: 1                  # 3 reproduces the published means and standard errors
+  concurrency: 10
+  limit: null                 # smoke mode: cap rows per lane
+  max_error_rate: 0.10        # above this, refuse to report a table
